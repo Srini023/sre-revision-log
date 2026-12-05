@@ -39,10 +39,10 @@ interview answers with grades, and the model answers I should be able to give ne
 | Session | Date | Days | Topic | Overall | Log |
 |---|---|---|---|---|---|
 | R1 | 2026-11-29 | 1–2 | Setup, GCP budget, Terraform state, first GKE | 3 | [log](sessions/2026-11-29-R1.md) |
-| R2 | 2026-11-30 | 3–4 | Pods, probes, rollouts, ConfigMaps, Secrets, Ingress, NetworkPolicy | | |
-| R3 | 2026-12-01 | 5–6 | Dockerfile, Artifact Registry, Helm, gke-guard | | |
-| R4 | 2026-12-02 | 7 + tools | Python SRE tools, pytest, slo-report | | |
-| R5 | 2026-12-03 | 8–9 | Terraform GKE, Workload Identity, Argo CD | | |
-| R6 | 2026-12-04 | 10–11 | AWS IAM, incident stories | | |
-| R7 | 2026-12-05 | 12–13 | Prometheus, PromQL, SLOs, burn-rate alerts | | |
-| R8 | 2026-12-06 | 14–16 | README, charter, CI, Kubernetes troubleshooting | | |
+| R2 | 2026-12-01 | 3–4 | Pods, probes, rollouts, ConfigMaps, Secrets, Ingress, NetworkPolicy | 3 | [log](sessions/2026-12-01-R2.md) |
+| R3 | 2026-12-03 | 5–6 | Dockerfile, Artifact Registry, Helm, gke-guard | 3 | [log](sessions/2026-12-03-R3.md) |
+| R4 | 2026-12-05 | 7 + tools | Python SRE tools, pytest, slo-report | 3 | [log](sessions/2026-12-05-R4.md) |
+| R5 | 2026-12-06 | 8–9 | Terraform GKE, Workload Identity, Argo CD | | |
+| R6 | 2026-12-07 | 10–11 | AWS IAM, incident stories | | |
+| R7 | 2026-12-08 | 12–13 | Prometheus, PromQL, SLOs, burn-rate alerts | | |
+| R8 | 2026-12-09 | 14–16 | README, charter, CI, Kubernetes troubleshooting | | |
