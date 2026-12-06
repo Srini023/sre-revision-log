@@ -1,6 +1,6 @@
 # Tracker
 
-Last updated: 2026-12-05 (after R4)
+Last updated: 2026-12-06 (after R5)
 
 ## Session scores
 
@@ -10,20 +10,32 @@ Last updated: 2026-12-05 (after R4)
 | R2 | 2026-12-01 | 3–4 | 3 | 3 | 4 | 5 | 3 | 3 | 3 |
 | R3 | 2026-12-03 | 5–6 | 3 | 3 | 4 | 4 | 4 | 2 | 3 |
 | R4 | 2026-12-05 | 7 + tools | 4 | 4 | 3 | 5 | 3 | 1 | 3 |
+| R5 | 2026-12-06 | 8–9 | 4 | 4 | 3 | 5 | 3 | 2 | 4 |
 
 ## Due next
 
 | Date | Topics |
 |---|---|
-| Sun 6 Dec | Warm-up: gke-guard, exit-code conventions, deletion_protection / default pool, repo layout · **R5** (Days 8–9: Terraform GKE, Workload Identity, Argo CD) |
-| Tue 8 Dec | Terraform state, probes, core objects, NetworkPolicy + CNI, Secrets in production |
+| Mon 7 Dec | Warm-up: exit-code conventions · **R6** (Days 10–11: AWS IAM, incident stories P1–P3) |
+| Tue 8 Dec | Terraform state, probes, core objects, NetworkPolicy + CNI · **R7** (Days 12–13: Prometheus, SLOs, burn-rate alerts) |
+| Wed 9 Dec | **R8** (Days 14–16: README, charter, CI, troubleshooting) |
 
 ## Topic review schedule
 
 | Topic | Source | Last score | Next review | Then |
 |---|---|---|---|---|
-| gke-guard: cost guard, warns if a cluster is running; exit 0 clean / 1 found / 2 couldn't check | R3, R4 | 2 | 2026-12-06 | 12-08, 12-12, 12-19, 01-04 |
-| Exit-code conventions; gke-guard vs slo-report inconsistency | R4 | 2 | 2026-12-06 | 12-08, 12-12, 12-19, 01-04 |
+| Exit-code conventions: gke-guard 1 found / 2 couldn't check; slo-report flips it | R4, R5 | 2 | 2026-12-07 | 12-09, 12-13, 12-20, 01-05 |
+| NetworkPolicy: pod port 8000 (Service port is virtual); probes node-local | R5 | 3 | 2026-12-13 | 12-20, 01-05 |
+| Argo Application fields; 7 s sync; RS 5858f7bdc9; revert 14d5b4e → f7e5fca; no Helm release | R5 | 3 | 2026-12-13 | 12-20, 01-05 |
+| Terraform dependency graph; depends_on for hidden IAM dependency | R5 | 3 | 2026-12-13 | 12-20, 01-05 |
+| Dataplane V2 check: networkConfig.datapathProvider, ds anetd | R5 | 3 | 2026-12-13 | 12-20, 01-05 |
+| Terraform-built GKE: 9 resources, apply 11m37s, destroy 9m18s | R5 | 4 | 2027-01-05 | 2027-02-04 |
+| Workload Identity: annotation, binding member, GKE_METADATA, 200 vs 403, propagation delay | R5 | 4 | 2027-01-05 | 2027-02-04 |
+| Prune, self-heal (trade-offs), GitOps rollback by git revert | R5 | 4 | 2027-01-05 | 2027-02-04 |
+| gke-guard: cost guard, exit 0/1/2 | R3–R5 | 5 | 2027-01-05 | 2027-02-04 |
+| Node pool + deletion_protection; zonal vs regional | R1, R4, R5 | 5 | 2027-01-05 | 2027-02-04 |
+| Repo layout and .gitignore (now with tools/, loadtest/) | R1, R5 | 5 | 2027-01-05 | 2027-02-04 |
+| Secrets in production / under GitOps: Secret Manager + External Secrets + WI | R2, R5 | 5 | 2027-01-05 | 2027-02-04 |
 | Log parser: numbers (91 ms avg vs 1140 ms p99, 3.2% 5xx), streaming, bad lines | R4 | 3 | 2026-12-12 | 12-19, 01-04 |
 | slo-report: Prometheus API, allowed = (1−obj)×total, remaining%, exit 0/1/2 | R4 | 3 | 2026-12-12 | 12-19, 01-04 |
 | Testing: monkeypatch (gke-guard) vs dependency injection (slo-report) | R4 | 3 | 2026-12-12 | 12-19, 01-04 |
@@ -36,13 +48,10 @@ Last updated: 2026-12-05 (after R4)
 | Model trained in the build (same pinned scikit-learn) | R3, R4 | 4 | 2027-01-04 | 2027-02-03 |
 | Zonal vs regional GKE; what stops during a CP upgrade | R1, R4 | 5 | 2027-01-04 | 2027-02-03 |
 | Habit: every change gets a check command | R1–R3 | 2 → improving | every session | |
-| `deletion_protection`; `remove_default_node_pool` + `initial_node_count` | R1 | 3 | 2026-12-06 | 12-13, 12-29 |
-| Repo layout and `.gitignore` | R1 | 3 | 2026-12-06 | 12-13, 12-29 |
 | Terraform state: GCS, versioning, locking, outside TF, **secrets** | R1, R2 | 3 | 2026-12-08 | 12-15, 12-31 |
 | Probes: readiness = out of endpoints; liveness = restart; startup gates both | R2 | 3 | 2026-12-08 | 12-15, 12-31 |
 | Core objects: Deployment → ReplicaSet → Pods; Service by label | R2 | 3 | 2026-12-08 | 12-15, 12-31 |
 | NetworkPolicy needs CNI enforcement (Dataplane V2; kindnet didn't) | R2 | 3 | 2026-12-08 | 12-15, 12-31 |
-| Secrets in production: base64, KMS, RBAC, Secret Manager | R2 | 3 | 2026-12-08 | 12-15, 12-31 |
 | x509: same-name cluster, new CA, stale kubeconfig | R2, R3 | 3 | 2026-12-10 | 12-17, 01-02 |
 | Artifact Registry: path with repo `iris`, configure-docker, push, `images list` | R3 | 3 | 2026-12-10 | 12-17, 01-02 |
 | Capabilities-gated templates (ServiceMonitor, PrometheusRule) | R3 | 3 | 2026-12-10 | 12-17, 01-02 |
@@ -65,7 +74,7 @@ Last updated: 2026-12-05 (after R4)
 
 - Answers drift to bigger-than-real descriptions (gke-guard three times); anchor on what I actually built
 - Answering only part of a question (R3 Q3, R4 Q2)
-- Own numbers missing from answers
+- Own numbers missing from answers (known in recall, not used in interview answers)
 - Answering only half of a two-part question
 - Skipping predictions in labs
 - Second command: improving (R3 task 4 had both checks unprompted)
@@ -89,7 +98,7 @@ Last updated: 2026-12-05 (after R4)
 | R2 | 3–4 | Tue 1 Dec | 3 |
 | R3 | 5–6 | Thu 3 Dec | 3 |
 | R4 | 7 + tools | Sat 5 Dec | 3 |
-| R5 | 8–9 | Sun 6 Dec | |
+| R5 | 8–9 | Sun 6 Dec | 4 |
 | R6 | 10–11 | Mon 7 Dec | |
 | R7 | 12–13 | Tue 8 Dec | |
 | R8 | 14–16 | Wed 9 Dec | |
